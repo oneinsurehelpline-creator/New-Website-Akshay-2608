@@ -7,8 +7,11 @@ import { filter } from 'rxjs/operators';
 export interface SeoData {
   title?: string;
   description?: string;
+  keywords?: string;
   noindex?: boolean;
 }
+
+const HOME_KEYWORDS = 'insurance policy comparison, compare insurance plans online, buy insurance online India, insurance broker in India, IRDAI licensed insurance broker, online insurance advisor';
 
 /** Company facts taken from the site footer and site-facts.ts. */
 const ORG = {
@@ -69,6 +72,9 @@ export class SeoService {
 
     this.title.setTitle(title);
     this.meta.updateTag({ name: 'description', content: description });
+    const keywords = seo.keywords ?? (path ? '' : HOME_KEYWORDS);
+    if (keywords) this.meta.updateTag({ name: 'keywords', content: keywords });
+    else this.meta.removeTag('name="keywords"');
     this.meta.updateTag({ name: 'robots', content: seo.noindex ? 'noindex,nofollow' : 'index,follow' });
     this.meta.updateTag({ property: 'og:title', content: title });
     this.meta.updateTag({ property: 'og:description', content: description });
