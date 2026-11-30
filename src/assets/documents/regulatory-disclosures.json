@@ -5,47 +5,53 @@
       "id": "annual-reports",
       "num": "01",
       "title": "Annual Reports",
-      "summary": "Annual reports of Robinhood Insurance Broker Limited, filed with the relevant regulatory authorities and made available here.",
-      "documents": []
+      "summary": "Annual reports and annual returns of Robinhood Insurance Broker Limited, filed with the Registrar of Companies and other regulatory authorities. Financial year's filing is published here once it is filed, with the latest at the top.",
+      "documents": [
+        {
+          "title": "Annual Return (Form MGT-7) — FY 2024-25",
+          "meta": "PDF · Financial year ended 31 March 2025 · SRN AC0095741 · Filed 22 Dec 2025",
+          "url": "assets/documents/regulatory/annual-return-mgt7-fy2024-25.pdf"
+        }
+      ]
     },
     {
       "id": "shareholding-pattern",
       "num": "02",
       "title": "Shareholding Pattern",
-      "summary": "Statement of shareholding pattern, published on a periodic basis.",
+      "summary": "The statement of shareholding pattern shows how the company's equity is held between promoters and public shareholders. It is published here on a periodic basis, at the end of each reporting period.",
       "documents": []
     },
     {
       "id": "corporate-announcements",
       "num": "03",
       "title": "Corporate Announcements & Material Events (Reg. 30)",
-      "summary": "Disclosures of material events and information under Regulation 30 of the SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015.",
+      "summary": "Disclosures of material events and information under Regulation 30 of the SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015, such as changes in management, key approvals and significant corporate actions. Each announcement is posted here with its date of disclosure.",
       "documents": []
     },
     {
       "id": "investor-grievance",
       "num": "04",
       "title": "Investor Grievance",
-      "summary": "Write to our designated compliance contact for any investor grievance, query, or escalation.",
+      "summary": "For any investor grievance, query, or escalation, please write to our designated Grievance Officer using the details below. We acknowledge every complaint and aim to resolve it promptly and fairly.",
       "contact": {
-        "name": "",
-        "designation": "Compliance Officer",
-        "email": "",
-        "phone": ""
+        "name": "Ms. Rochelle Mascarenhas",
+        "designation": "Grievance Officer",
+        "email": "rochelle.mascarenhas@oneinsure.com",
+        "phone": "+918655986559"
       }
     },
     {
       "id": "agm-egm",
       "num": "05",
       "title": "AGM / EGM Notices",
-      "summary": "Notices, proceedings, and outcomes of the Annual General Meeting and any Extraordinary General Meetings.",
+      "summary": "Notices of the Annual General Meeting and any Extraordinary General Meetings, along with explanatory statements, proceedings and the outcome of each meeting, are published here for the benefit of our shareholders.",
       "documents": []
     },
     {
       "id": "board-composition",
       "num": "06",
       "title": "Board & Committee Composition",
-      "summary": "Composition of the Board of Directors and its committees, as required to be disclosed.",
+      "summary": "The names and designations of our Directors, and the composition of the Board's committees, as required to be disclosed. This section is updated whenever the Board or a committee is reconstituted.",
       "people": [],
       "committees": []
     },
@@ -53,35 +59,35 @@
       "id": "code-of-conduct",
       "num": "07",
       "title": "Code of Conduct",
-      "summary": "Code of conduct applicable to the Board of Directors and Senior Management.",
+      "summary": "The Code of Conduct sets out the standards of integrity, ethics and professional behaviour expected from the Board of Directors and Senior Management in carrying out the company's business.",
       "documents": []
     },
     {
       "id": "rpt-policy",
       "num": "08",
       "title": "Related Party Transaction Policy",
-      "summary": "Policy on materiality of, and dealing with, related party transactions.",
+      "summary": "This policy explains how transactions with related parties are identified, assessed and approved, and how materiality is determined, so that such dealings remain fair, transparent and in the interest of the company.",
       "documents": []
     },
     {
       "id": "whistleblower-policy",
       "num": "09",
       "title": "Whistle-Blower / Vigil Mechanism",
-      "summary": "Mechanism enabling directors and employees to report genuine concerns, with safeguards against victimisation.",
+      "summary": "The Vigil Mechanism enables directors and employees to report genuine concerns, such as unethical behaviour, suspected fraud or violation of company policy, with safeguards against victimisation of anyone who raises them.",
       "documents": []
     },
     {
       "id": "pit-code",
       "num": "10",
       "title": "Code of Fair Disclosure (PIT)",
-      "summary": "Code of practices and procedures for fair disclosure of unpublished price sensitive information (UPSI).",
+      "summary": "This code lays down the practices and procedures for fair disclosure of unpublished price sensitive information (UPSI), to ensure that such information is shared in a timely, uniform and non-discriminatory manner.",
       "documents": []
     },
     {
       "id": "dividend-policy",
       "num": "11",
       "title": "Dividend Distribution Policy",
-      "summary": "Policy governing the distribution of dividends to shareholders.",
+      "summary": "This policy sets out the factors the Board considers when recommending or declaring dividends, including financial performance, capital needs and regulatory requirements, and how profits are distributed to shareholders.",
       "documents": []
     }
   ]

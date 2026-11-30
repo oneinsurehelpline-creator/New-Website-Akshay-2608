@@ -122,10 +122,7 @@
                                     </div>
                                 </a>
                             </div>
-                            <ng-template #noDocs>
-                                <div class="empty-state">Documents for this section have not been published yet.
-                                    Check back soon.</div>
-                            </ng-template>
+                            <ng-template #noDocs></ng-template>
                         </ng-container>
 
                         <!-- Investor grievance contact -->
@@ -163,9 +160,7 @@
                                     <span class="board__role">{{ p.role }}</span>
                                 </div>
                             </div>
-                            <ng-template #noBoard>
-                                <div class="empty-state">Board composition has not been published yet.</div>
-                            </ng-template>
+                            <ng-template #noBoard></ng-template>
 
                             <div class="board" *ngIf="s.committees && s.committees.length">
                                 <div class="board__group-t">Committees</div>
