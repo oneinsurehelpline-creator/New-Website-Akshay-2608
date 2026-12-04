@@ -128,7 +128,7 @@
             (click)="openRole(role)" (keydown.enter)="openRole(role)"
             (keydown.space)="$event.preventDefault(); openRole(role)">
             <div class="role-card__info">
-                <h4>{{ role.title }}</h4>
+                <h4>{{ role.title }} <span class="new-badge" *ngIf="role.isNew">New</span></h4>
                 <div class="role-card__meta">
                     <span class="role-tag">{{ role.dept }}</span>
                     <span class="role-tag green">{{ role.type }}</span>
@@ -169,7 +169,7 @@
     <div class="modal-box" *ngIf="selectedRole">
         <button class="modal-close" aria-label="Close" (click)="closeRole()">&#215;</button>
         <div class="modal-dept">{{ selectedRole.dept }}</div>
-        <h2 class="modal-title" id="roleModalTitle">{{ selectedRole.title }}</h2>
+        <h2 class="modal-title" id="roleModalTitle">{{ selectedRole.title }} <span class="new-badge" *ngIf="selectedRole.isNew">New</span></h2>
         <div class="modal-tags">
             <span class="role-tag green">{{ selectedRole.type }}</span>
             <span class="role-tag orange">{{ selectedRole.location }}</span>
@@ -180,15 +180,49 @@
 
         <div class="modal-section">
             <h4 class="modal-section__title">What you'll do</h4>
-            <ul class="modal-list">
-                <li *ngFor="let item of selectedRole.responsibilities">{{ item }}</li>
-            </ul>
+            <ng-container *ngIf="selectedRole.responsibilityGroups?.length; else flatResponsibilities">
+                <div class="modal-group" *ngFor="let g of selectedRole.responsibilityGroups">
+                    <h5 class="modal-group__title">{{ g.title }}</h5>
+                    <ul class="modal-list">
+                        <li *ngFor="let p of g.points">{{ p }}</li>
+                    </ul>
+                </div>
+            </ng-container>
+            <ng-template #flatResponsibilities>
+                <ul class="modal-list">
+                    <li *ngFor="let item of selectedRole.responsibilities">{{ item }}</li>
+                </ul>
+            </ng-template>
         </div>
 
         <div class="modal-section">
             <h4 class="modal-section__title">What you bring</h4>
+            <ng-container *ngIf="selectedRole.requirementGroups?.length; else flatRequirements">
+                <div class="modal-group" *ngFor="let g of selectedRole.requirementGroups">
+                    <h5 class="modal-group__title">{{ g.title }}</h5>
+                    <ul class="modal-list">
+                        <li *ngFor="let p of g.points">{{ p }}</li>
+                    </ul>
+                </div>
+            </ng-container>
+            <ng-template #flatRequirements>
+                <ul class="modal-list">
+                    <li *ngFor="let item of selectedRole.requirements">{{ item }}</li>
+                </ul>
+            </ng-template>
+        </div>
+
+        <div class="modal-section" *ngIf="selectedRole.details?.length">
+            <h4 class="modal-section__title">Role details</h4>
             <ul class="modal-list">
-                <li *ngFor="let item of selectedRole.requirements">{{ item }}</li>
+                <li *ngFor="let item of selectedRole.details"><strong>{{ item.split(': ')[0] }}:</strong> {{ item.substring(item.indexOf(': ') + 2) }}</li>
+            </ul>
+        </div>
+
+        <div class="modal-section" *ngIf="selectedRole.offices?.length">
+            <h4 class="modal-section__title">Office locations</h4>
+            <ul class="modal-list">
+                <li *ngFor="let item of selectedRole.offices"><strong>{{ item.split(': ')[0] }}:</strong> {{ item.substring(item.indexOf(': ') + 2) }}</li>
             </ul>
         </div>
 

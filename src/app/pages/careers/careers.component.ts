@@ -9,6 +9,11 @@ import { LeadService } from '../../services/lead.service';
 import { UtilityService } from 'src/app/services/utility.service';
 import { ConfigService } from 'src/app/services/config.service';
 
+interface RoleGroup {
+  title: string;
+  points: string[];
+}
+
 interface Role {
   title: string;
   dept: string;       // display label (also shown in the modal)
@@ -19,6 +24,11 @@ interface Role {
   summary: string;          // one-paragraph overview
   responsibilities: string[]; // "What you'll do"
   requirements: string[];     // "What you bring"
+  responsibilityGroups?: RoleGroup[]; // optional: grouped "What you'll do" (overrides the flat list)
+  requirementGroups?: RoleGroup[];    // optional: grouped "What you bring" (overrides the flat list)
+  isNew?: boolean;            // shows a "New" badge on the card and in the modal
+  details?: string[];         // optional "Role details" (budget, shift, etc.)
+  offices?: string[];         // optional "Office locations" (address + interviewer)
 }
 
 @Component({
@@ -144,7 +154,140 @@ export class CareersComponent implements OnInit, AfterViewInit, OnDestroy {
   activeFilter = 'all';
 
   // ── Roles ───────────────────────────────────────────────
-  roles: Role[] = [
+  roles: Role[] = [    
+    {
+      title: 'Manager – Accounts & Taxation', dept: 'Operations', deptKey: 'ops', isNew: true,
+      type: 'Full-time', location: 'Powai, Mumbai', experience: 'Post-CA',
+      summary: 'Lead accounting, financial reporting, and tax compliance for our insurance business, keeping the books audit-ready and the finance function increasingly automated.',
+      responsibilities: [
+        'Prepare and review financial statements and schedules as per Ind-AS and IRDAI guidelines.',
+        'Ensure accurate provisioning, accruals, prepaid amortization, and cost-centre allocation across departments.',
+        'Review MIS reports, expense analytics, and financial highlights for management.',
+        'Drive automation of accounting processes using AI tools.',
+        'Lead coordination with statutory and internal auditors and ensure timely completion of audits.',
+        'Prepare and review month-end schedules and reconciliations to ensure audit readiness.',
+        'Support implementation of internal control frameworks and closure of internal audit observations.',
+        'Oversee TDS, GST, and other statutory compliances, including computations, return filings, and reconciliations.',
+        'Liaise with external consultants and tax authorities for assessments, notices, and queries.',
+      ],
+      requirements: [
+        'Relevant experience post CA qualification in Finance & Accounts.',
+        'Experience in the insurance industry will be preferred.',
+        'Strong knowledge of accounting, taxation, financial reporting, and statutory compliance.',
+        'Proficiency in MS Office, particularly Excel.',
+        'Recent experience with Tally / Zoho is preferred.',
+        'Strong analytical, communication, stakeholder management, and problem-solving skills.',
+      ],
+      details: [
+        'Budget: CA - Up to 12 LPA',
+        'Shift Timing: 9:30 AM to 6:30 PM',
+        'Weekly Offs: Alternate 1st and 3rd Saturdays off',
+        'Position: Manager – Accounts & Taxation',
+        'Function / Vertical: Finance & Accounts',
+        'Location: Powai, Mumbai',
+        'Industry: Insurance',
+        'Educational Qualification: Chartered Accountant',
+      ],
+    },
+    {
+      title: 'Relationship Manager - Life Insurance (Direct Channel)', dept: 'Advisory', deptKey: 'advisory', isNew: true,
+      type: 'Full-time', location: 'Delhi / Bangalore / Hyderabad', experience: '1–5 years',
+      summary: 'Grow our life insurance business through the direct sales channel, turning in-house leads into lasting customer relationships. 20 openings: Delhi (10), Bangalore (6), Hyderabad (4).',
+      responsibilities: [
+        'Generate life insurance business through the direct sales channel using in-house leads.',
+        'Build and maintain strong relationships with customers.',
+        'Understand customer financial needs and recommend suitable insurance solutions.',
+        'Achieve individual sales targets and business objectives.',
+        'Conduct customer meetings, follow-ups, and policy servicing activities.',
+        'Ensure high levels of customer satisfaction and retention.',
+        'Maintain compliance with company and regulatory guidelines.',
+      ],
+      requirements: [
+        '1–5 years of experience in Life Insurance, Banking, Financial Services, or Sales.',
+        'Strong communication and relationship management skills.',
+        'Target-oriented, with a passion for sales and customer service.',
+        'Local market knowledge is an added advantage.',
+      ],
+      details: [
+        'Industry: Life Insurance / BFSI',
+        'Openings: 20 (Delhi 10, Bangalore 6, Hyderabad 4)',
+        'Compensation: attractive fixed salary + incentives (35 NTH + incentive)',
+        'Benefits: career growth opportunities, training & development programs, employee benefits',
+      ],
+      offices: [
+        'Delhi: Unit No 327-331, Somdutt Chambers 2, 9 Bhikaji Cama Place, New Delhi 110066 (Pankaj Bhatia)',
+        'Bangalore: 178/5, 2nd Floor, Laxmi Chambers, 8th F Main Road, 3rd Block, Jayanagar, Bangalore 560011 (Mangesh Mishra)',
+        'Hyderabad: H. No 1-10-68/8/202, 2nd Floor, S V Alamelu Height, Chikoti Gardens, Begumpet, Hyderabad 500016 (Javed Shaikh)',
+      ],
+    },
+    {
+      title: 'Personal Assistant to Founder & CEO', dept: 'Operations', deptKey: 'ops', isNew: true,
+      type: 'Full-time', location: 'Mumbai (Powai)', experience: '5–7 years',
+      summary: 'Provide high-level, confidential administrative support so the CEO\'s professional and personal affairs run smoothly. The role needs exceptional organizational skills, attention to detail, and the ability to manage multiple priorities in a fast-paced environment, working closely with the CEO and senior executives and acting as a liaison with external stakeholders.',
+      responsibilities: [],
+      responsibilityGroups: [
+        { title: 'Executive Support', points: [
+          'Manage the CEO\'s calendar, emails, and phone calls.',
+          'Plan and prioritize daily schedules, meetings, and appointments.',
+          'Prepare and review documents, presentations, and reports for meetings.',
+          'Handle confidential information with discretion and professionalism.',
+        ] },
+        { title: 'Travel Management', points: [
+          'Arrange travel itineraries: flights, stays, ground transport, and other logistics.',
+          'Make sure all travel expenses are accounted for and processed on time.',
+        ] },
+        { title: 'Communication & Correspondence', points: [
+          'Be the point of contact between the CEO and board members, clients, executives, and other internal or external parties.',
+          'Draft and proofread correspondence on the CEO\'s behalf, with a professional tone and clarity.',
+        ] },
+        { title: 'Meeting & Event Coordination', points: [
+          'Schedule and coordinate internal and external meetings, including videoconferences, and keep everyone prepared and informed.',
+          'Organize and manage events, conferences, and other activities as the CEO requests.',
+        ] },
+        { title: 'Task & Project Management', points: [
+          'Support special projects, including research, report preparation, and follow-ups on tasks and deliverables.',
+          'Track deadlines, deliverables, and ongoing projects so the CEO\'s objectives are met on time.',
+        ] },
+        { title: 'Personal Support', points: [
+          'Help with personal errands, appointments, reservations, and personal correspondence.',
+          'Manage household staff, if required, and help with other personal tasks related to the CEO\'s daily needs.',
+        ] },
+      ],
+      requirements: [],
+      requirementGroups: [
+        { title: 'Experience', points: [
+          'Proven experience as a Personal Assistant, Executive Assistant, or similar role supporting C-suite executives.',
+          'Experience managing complex schedules and high-pressure situations.',
+          'Worked as a Personal Secretary for management roles for a minimum of 2–3 years.',
+          'Minimum 5–7 years of total experience.',
+        ] },
+        { title: 'Skills', points: [
+          'Exceptional organizational and time-management skills, with the ability to juggle multiple tasks at once.',
+          'Strong written and verbal communication skills, with a high degree of professionalism and discretion.',
+          'Proficient in Microsoft Office (Word, Excel, PowerPoint, Outlook) and other office software tools.',
+          'Strong problem-solving skills and the initiative to act when necessary.',
+        ] },
+        { title: 'Technical Competencies', points: [
+          'Basic data entry and data management.',
+        ] },
+        { title: 'Behavioral Competencies', points: [
+          'Strong organizational and time management skills.',
+          'Excellent communication and interpersonal skills.',
+        ] },
+      ],
+      details: [
+        'Designation: Personal Assistant to Founder & CEO',
+        'Function / Vertical: HO-Support',
+        'Reporting to: Founder & CEO',
+        'Location: Mumbai (Powai)',
+        'Educational Qualification: Graduation (Any stream)',
+        'Industry Type: Any',
+        'Compensation: 6L to 8L (basis experience and background)',
+        'About Company: Robinhood Insurance is a leading insurance broker known for doing business with quality, and it is among the best in the industry. Its systems and processes for sourcing and issuing life insurance proposals, with built-in checks and balances, process controls and risk controls, are unmatched among brokers. It is licensed by the IRDAI, Hyderabad as a direct insurance broker (Life & General Insurance) and complies fully with all regulatory guidelines.',
+      ],
+    },
+    // TEMPORARILY HIDDEN: Senior Frontend Engineer & Backend Engineer (Node.js / Python)
+    /*
     {
       title: 'Senior Frontend Engineer', dept: 'Technology', deptKey: 'tech',
       type: 'Full-time', location: 'Mumbai / Remote', experience: '4–7 years',
@@ -179,6 +322,7 @@ export class CareersComponent implements OnInit, AfterViewInit, OnDestroy {
         'Care for security and data privacy in a regulated domain.',
       ],
     },
+    */
     {
       title: 'AI / ML Engineer (Sahay)', dept: 'Technology', deptKey: 'tech',
       type: 'Full-time', location: 'Remote', experience: '3–6 years',
