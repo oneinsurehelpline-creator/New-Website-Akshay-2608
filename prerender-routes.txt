@@ -1,4 +1,5 @@
 /
+/about-us
 /guaranteed-investment-plans
 /term-life-insurance
 /health-insurance-plans
