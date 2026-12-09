@@ -60,7 +60,7 @@ export class FooterComponent {
     {
       title: 'Company',
       links: [
-        // { label: 'About Us', route: '/about-us' },
+        { label: 'About Us', route: '/about-us' },
         { label: 'Careers', route: '/career-opportunities' },
         { label: 'Partnerships', route: '/partner-program' },
         { label: 'Knowledge Base', route: '/knowledge-base' },
