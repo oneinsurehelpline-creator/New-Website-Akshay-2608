@@ -24,4 +24,8 @@
 /regulatory-disclosures
 /privacy-policy
 /terms-conditions
+/blog
+/blog/how-to-choose-health-insurance-plan
+/blog/best-health-insurance-in-india
+/blog/health-insurance-claim-process
 /404

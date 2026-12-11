@@ -30,6 +30,9 @@ import { GrievanceredressalComponent } from './pages/grievanceredressal/grievanc
 import { CalculatorspageComponent } from './pages/calculatorspage/calculatorspage.component';
 import { ContactusComponent } from './pages/contactus/contactus.component';
 import { NotfoundComponent } from './pages/notfound/notfound.component';
+import { BlogListComponent } from './pages/blog/blog-list.component';
+import { BlogPostComponent } from './pages/blog/blog-post/blog-post.component';
+import { BLOG_POSTS } from './pages/blog/blog.data';
 
 /** Old site's /service and /Service/<service>/<insurer> URLs (any case). */
 export function oldServiceMatcher(segments: UrlSegment[]): UrlMatchResult | null {
@@ -38,6 +41,13 @@ export function oldServiceMatcher(segments: UrlSegment[]): UrlMatchResult | null
 
 /** Per-route SEO metadata, applied by SeoService (title, description, self-referencing canonical, og:*). */
 const seo = (title: string, description: string, noindex = false, keywords?: string) => ({ seo: { title, description, noindex, keywords } });
+
+/** One route per blog post, built from blog.data.ts (own title, description and canonical per post). */
+const blogRoutes: Routes = BLOG_POSTS.map(p => ({
+  path: 'blog/' + p.slug,
+  component: BlogPostComponent,
+  data: { slug: p.slug, ...seo(p.metaTitle, p.metaDescription, false, p.keywords) }
+}));
 
 const routes: Routes = [
   { path: '', component: HomeComponent },
@@ -72,6 +82,8 @@ const routes: Routes = [
   { path: 'employer-employee-insurance', component: EmployeremployeeinsuranceComponent, data: seo('Employer Employee Insurance: Benefits & Schemes | OneInsure', 'Explore employer employee insurance schemes and benefits: group health and employee cover for businesses of every size with OneInsure.', false, 'employer employee insurance, employer employee insurance benefits, employer employee insurance scheme') },
   // Full branch-finder page. `branchPage: true` puts BranchComponent into page mode.
   { path: 'branch-locator', component: BranchComponent, data: { branchPage: true, ...seo('Branch Locator: Find a OneInsure Branch Near You', 'Find the nearest OneInsure branch and contact details.') } },
+  { path: 'blog', component: BlogListComponent, data: seo('Insurance Blog: Guides on Health, Term & Motor | OneInsure', 'Insurance guides from OneInsure: how to choose a health plan, compare cover, waiting periods and room rent, and file cashless or reimbursement claims.', false, 'insurance blog, health insurance blog, insurance guides, health insurance claim process, how to choose health insurance') },
+  ...blogRoutes,
   { path: '**', component: NotfoundComponent, data: seo('Page Not Found | OneInsure', 'The page you are looking for does not exist.', true) }
 ];
 

@@ -127,4 +127,24 @@
        <lastmod>2026-11-07T10:56:47+00:00</lastmod>
        <priority>0.8000</priority>
   </url>
+  <url>
+       <loc>https://www.oneinsure.com/blog</loc>
+       <lastmod>2026-12-09</lastmod>
+       <priority>0.7000</priority>
+  </url>
+  <url>
+       <loc>https://www.oneinsure.com/blog/how-to-choose-health-insurance-plan</loc>
+       <lastmod>2026-12-09</lastmod>
+       <priority>0.6000</priority>
+  </url>
+  <url>
+       <loc>https://www.oneinsure.com/blog/best-health-insurance-in-india</loc>
+       <lastmod>2026-12-09</lastmod>
+       <priority>0.6000</priority>
+  </url>
+  <url>
+       <loc>https://www.oneinsure.com/blog/health-insurance-claim-process</loc>
+       <lastmod>2026-12-09</lastmod>
+       <priority>0.6000</priority>
+  </url>
 </urlset>

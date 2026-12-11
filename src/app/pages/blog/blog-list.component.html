@@ -1,0 +1,24 @@
+<section class="blog-hero">
+  <div class="container">
+    <nav aria-label="breadcrumb" class="reveal-up"><ol class="breadcrumb"><li class="breadcrumb-item"><a routerLink="/">Home</a></li><span class="sep">/</span><li class="breadcrumb-item active" aria-current="page"><span class="here">Blog</span></li></ol></nav>
+    <h1 class="reveal-up" data-delay="1">Making Insurance <span class="accent">Simple</span></h1>
+    <p class="reveal-up" data-delay="2">Explore OneInsure blog for clear, practical answers on health insurance, term life insurance and motor insurance, from choosing the right plan to filing a claim without the confusion.</p>
+  </div>
+</section>
+
+<p class="container blog-empty" *ngIf="!posts.length">New articles are coming soon.</p>
+
+<section class="container blog-grid" *ngIf="posts.length">
+  <a class="blog-card reveal-up" *ngFor="let p of posts; let i = index" [attr.data-delay]="(i % 3) + 1" [routerLink]="['/blog', p.slug]">
+    <div class="blog-card__media">
+      <img *ngIf="p.image; else ph" [src]="p.image" [alt]="p.imageAlt || p.title" loading="lazy" width="640" height="360" />
+      <ng-template #ph><div class="blog-card__ph">{{ p.category }}</div></ng-template>
+    </div>
+    <div class="blog-card__body">
+      <h2>{{ p.title }}</h2>
+      <p>{{ p.excerpt }}</p>
+      <span class="blog-meta">{{ p.datePublished | date: 'd MMM y' }} · {{ p.readMinutes }} min read</span>
+      <span class="blog-card__more">Read article <span aria-hidden="true">→</span></span>
+    </div>
+  </a>
+</section>

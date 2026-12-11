@@ -35,6 +35,8 @@ import { GrievanceredressalComponent } from './grievanceredressal/grievanceredre
 import { CalculatorspageComponent } from './calculatorspage/calculatorspage.component';
 import { ContactusComponent } from './contactus/contactus.component';
 import { NotfoundComponent } from './notfound/notfound.component';
+import { BlogListComponent } from './blog/blog-list.component';
+import { BlogPostComponent } from './blog/blog-post/blog-post.component';
 
 
 
@@ -71,6 +73,8 @@ import { NotfoundComponent } from './notfound/notfound.component';
     CalculatorspageComponent,
     ContactusComponent,
     NotfoundComponent,
+    BlogListComponent,
+    BlogPostComponent,
   ],
   imports: [
     CommonModule,
